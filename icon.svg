@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icono de la app: un ticket con renglones y la marca de "comprobado". Colores de styles.css. -->
+  <rect width="512" height="512" rx="112" fill="#14312d"/>
+  <path fill="#ffffff" d="M150 96h212v296l-26.5 18-26.5-18-26.5 18-26.5-18-26.5 18-26.5-18-26.5 18-26.5-18z"/>
+  <rect x="186" y="146" width="140" height="20" rx="10" fill="#16796d"/>
+  <rect x="186" y="196" width="96" height="20" rx="10" fill="#16796d"/>
+  <rect x="186" y="246" width="140" height="20" rx="10" fill="#16796d"/>
+  <rect x="186" y="296" width="72" height="20" rx="10" fill="#16796d"/>
+  <circle cx="356" cy="374" r="70" fill="#c3dd70" stroke="#14312d" stroke-width="16"/>
+  <path d="M322 374l24 24 46-48" fill="none" stroke="#14312d" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
