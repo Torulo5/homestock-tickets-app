@@ -8,8 +8,8 @@
 // Todo lo de la lista se sirve de la cache, tambien el HTML: la app abre al instante y sin red. Al publicar
 // una version nueva cambia este fichero, el navegador la instala y la activa, y se usa a partir de la
 // siguiente vez que se abra la app.
-const VERSION = "5b0b11e297fc"
-const PRECACHE = ["assets/index-BomeFTkH.css","assets/index-DwQUQL8h.js","assets/ticketOcr.worker-Bc-J6Rqn.js","icon.svg","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","manifest.webmanifest"]
+const VERSION = "9f98abb595c6"
+const PRECACHE = ["assets/index-BThwLUrw.js","assets/index-BomeFTkH.css","assets/ticketOcr.worker-Bc-J6Rqn.js","icon.svg","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","manifest.webmanifest"]
 const CACHE_PREFIX = 'homestock-app-'
 const CACHE = `${CACHE_PREFIX}${VERSION}`
 
