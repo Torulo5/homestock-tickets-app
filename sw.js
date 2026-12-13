@@ -8,10 +8,25 @@
 // Todo lo de la lista se sirve de la cache, tambien el HTML: la app abre al instante y sin red. Al publicar
 // una version nueva cambia este fichero, el navegador la instala y la activa, y se usa a partir de la
 // siguiente vez que se abra la app.
-const VERSION = "12ccdbed1411"
-const PRECACHE = ["assets/index-B-iLQGLg.css","assets/index-DQOgPKRB.js","assets/ticketOcr.worker-Bc-J6Rqn.js","icon.svg","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","manifest.webmanifest"]
+const VERSION = "e299d67abac5"
+const PRECACHE = ["assets/index-CvbF6x2o.css","assets/index-wNrWRbE-.js","assets/ticketOcr.worker-BchNsCcA.js","icon.svg","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","index.html","manifest.webmanifest"]
 const CACHE_PREFIX = 'homestock-app-'
 const CACHE = `${CACHE_PREFIX}${VERSION}`
+
+// Pagina aislada (crossOriginIsolated): solo asi el OCR puede usar varios hilos de WASM. GitHub Pages no deja poner
+// cabeceras, asi que las pone aqui el service worker: a la pagina y a los scripts de sus workers (un worker de una
+// pagina aislada tambien las necesita). Funciona desde la segunda vez que se abre la app: la primera, la pagina
+// llega antes de que este service worker exista.
+const ISOLATION_HEADERS = {
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Embedder-Policy': 'require-corp',
+}
+const isolate = (response) => {
+  if (!response || response.type === 'opaque' || response.type === 'opaqueredirect') return response
+  const headers = new Headers(response.headers)
+  Object.entries(ISOLATION_HEADERS).forEach(([name, value]) => headers.set(name, value))
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers })
+}
 
 const scope = self.registration.scope
 const precached = new Set(PRECACHE.map((path) => new URL(path, scope).href))
@@ -40,9 +55,15 @@ self.addEventListener('fetch', (event) => {
   const inScope = url.href.startsWith(scope)
   // cualquier pagina dentro de la app es la app (solo hay una)
   const key = request.mode === 'navigate' && inScope ? indexUrl : url.href
+  const needsIsolation = inScope && (request.mode === 'navigate' || request.destination === 'worker')
+  const finish = (response) => (needsIsolation ? isolate(response) : response)
+  if (precached.has(key)) {
+    event.respondWith(caches.open(CACHE)
+      .then((cache) => cache.match(key))
+      .then((cached) => cached ?? fetch(request))
+      .then(finish))
+    return
+  }
   // lo demas (modelos del OCR, otras webs) va a la red como siempre
-  if (!precached.has(key)) return
-  event.respondWith(caches.open(CACHE)
-    .then((cache) => cache.match(key))
-    .then((cached) => cached ?? fetch(request)))
+  if (needsIsolation) event.respondWith(fetch(request).then(finish))
 })
